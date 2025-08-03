@@ -1,85 +1,115 @@
 # Overview
 
-This is a full-stack PDF management and editing application built with modern web technologies. The application allows users to upload PDF files, edit them with various annotation tools, and manage their document library. It features a React-based frontend with shadcn/ui components, an Express.js backend with PostgreSQL database integration via Drizzle ORM, and uses Replit's authentication system for user management.
+This is a comprehensive PDF management and editing application built with traditional web technologies as requested by the user. The application allows users to upload PDF files, edit them with advanced annotation tools, convert between formats, merge/split documents, and manage their document library. It features a Python Flask backend with SQLAlchemy ORM, HTML templates with Bootstrap styling, vanilla JavaScript for interactivity, and uses Flask-Login for user authentication.
 
 # User Preferences
 
-Preferred communication style: Simple, everyday language.
+- Preferred communication style: Simple, everyday language
+- Technology stack: HTML, CSS, Python, and JavaScript (no TypeScript or React)
+- Advanced PDF tools with comprehensive functionality
+- Professional UI with modern design
 
 # System Architecture
 
-## Frontend Architecture
-
-The client-side application is built with React and TypeScript, utilizing a component-based architecture with the following key design decisions:
-
-- **UI Framework**: Uses shadcn/ui component library built on Radix UI primitives for consistent, accessible components
-- **Routing**: Implements client-side routing with Wouter for a lightweight routing solution
-- **State Management**: Leverages React Query (TanStack Query) for server state management and data fetching
-- **Styling**: Uses Tailwind CSS with CSS variables for theming and responsive design
-- **Build Tool**: Vite for fast development and optimized production builds
-
-The application follows a page-based routing structure with protected routes for authenticated users:
-- Landing page for unauthenticated users
-- Dashboard for file overview and statistics
-- Upload page for PDF file management
-- Editor page for PDF annotation and editing
-
 ## Backend Architecture
 
-The server-side application uses Express.js with TypeScript and follows these architectural patterns:
+The server-side application is built with Python Flask and follows these architectural patterns:
 
-- **API Design**: RESTful API structure with route-based organization
-- **Authentication**: Integrates with Replit's OpenID Connect authentication system using Passport.js
-- **Session Management**: Uses PostgreSQL-backed session storage with connect-pg-simple
-- **File Handling**: Implements multer for PDF file uploads with file validation and size limits
-- **Error Handling**: Centralized error handling middleware for consistent API responses
+- **Framework**: Flask web framework with Jinja2 templating
+- **Database**: SQLAlchemy ORM with PostgreSQL for data persistence
+- **Authentication**: Flask-Login for session-based user authentication
+- **File Handling**: Werkzeug for secure file uploads with validation
+- **PDF Processing**: PyMuPDF (fitz) for PDF manipulation and analysis
+- **Forms**: WTForms with Flask-WTF for form handling and CSRF protection
+
+Key Flask routes:
+- Landing page and authentication routes
+- Dashboard with file statistics and recent activity
+- File upload, management, and download functionality
+- PDF editor with annotation capabilities
+- Conversion, merge, split, and compression tools
+- RESTful API endpoints for AJAX operations
+
+## Frontend Architecture
+
+The client-side uses traditional web technologies with modern styling:
+
+- **HTML Templates**: Jinja2 templates with template inheritance
+- **CSS Framework**: Bootstrap 5 with custom CSS for enhanced styling
+- **JavaScript**: Vanilla JavaScript for interactivity and AJAX operations
+- **PDF Rendering**: PDF.js for client-side PDF viewing and manipulation
+- **Icons**: Font Awesome for consistent iconography
+- **Responsive Design**: Mobile-first approach with Bootstrap grid system
+
+Page structure:
+- Landing page with feature showcase and pricing
+- User authentication (login/register) with form validation
+- Dashboard with statistics, quick actions, and recent files
+- File management with grid/list views and bulk operations
+- Advanced PDF editor with annotation tools and real-time editing
 
 ## Database Architecture
 
-The application uses PostgreSQL with Drizzle ORM for type-safe database operations:
+The application uses PostgreSQL with SQLAlchemy ORM:
 
-- **Schema Design**: Relational database structure with separate tables for users, PDF files, processing tasks, and annotations
-- **Migration System**: Drizzle Kit for database schema management and migrations
-- **Connection Pooling**: Uses Neon serverless PostgreSQL with connection pooling for scalability
+- **Models**: User, PDFFile, ProcessingTask, and Annotation models
+- **Relationships**: Foreign key relationships between entities
+- **Security**: Password hashing with Werkzeug security
+- **File Metadata**: Storage of PDF properties and thumbnails
 
 Key database entities:
-- Users table for authentication data
-- PDF files table for document metadata
-- Processing tasks table for background operations
-- Annotations table for PDF markup data
-- Sessions table for authentication session storage
+- Users: Authentication and profile data
+- PDFFile: Document metadata, file paths, and properties
+- ProcessingTask: Background job tracking for conversions
+- Annotation: PDF markup data with position and styling
 
 ## File Storage Strategy
 
-The application implements a local file storage system:
-- Uploads directory for PDF file storage
-- File validation for PDF format and size constraints
-- Metadata tracking for file organization and retrieval
+Local file storage with organized structure:
+- Uploads directory for PDF files with UUID naming
+- Thumbnails subdirectory for PDF preview images
+- File validation for PDF format and size limits (50MB)
+- Metadata extraction using PyMuPDF
+
+# PDF Processing Capabilities
+
+## Core Features
+- **File Upload**: Multi-file upload with drag-and-drop support
+- **PDF Editing**: Advanced annotation tools (text, highlights, notes, signatures)
+- **Format Conversion**: PDF to Word, Excel, images, HTML, plain text
+- **Document Operations**: Merge multiple PDFs, split by pages/bookmarks
+- **Compression**: Intelligent file size reduction with quality preservation
+- **Security**: Password protection and digital signatures
+
+## Advanced Tools
+- **Annotation System**: Text, highlights, notes, shapes, and digital signatures
+- **Drawing Tools**: Freehand drawing, geometric shapes, and stamps
+- **Page Management**: Navigation, zoom controls, and page manipulation
+- **Real-time Editing**: Live preview with annotation positioning
+- **Batch Processing**: Multiple file operations and bulk actions
 
 # External Dependencies
 
-## Database Services
-- **Neon PostgreSQL**: Serverless PostgreSQL database for data persistence
-- **Drizzle ORM**: Type-safe database toolkit for schema management and queries
+## Python Libraries
+- **Flask**: Web framework and application server
+- **SQLAlchemy**: Database ORM and query builder
+- **Flask-Login**: User session management
+- **Flask-WTF**: Form handling and CSRF protection
+- **PyMuPDF**: PDF processing and manipulation
+- **Pillow**: Image processing for thumbnails
+- **ReportLab**: PDF generation capabilities
+- **Werkzeug**: Security utilities and file handling
 
-## Authentication Services
-- **Replit Auth**: OpenID Connect authentication provider
-- **Passport.js**: Authentication middleware for Express.js
-
-## UI and Styling
-- **shadcn/ui**: Component library built on Radix UI primitives
-- **Radix UI**: Headless UI components for accessibility
-- **Tailwind CSS**: Utility-first CSS framework
-- **Lucide React**: Icon library
+## Frontend Libraries
+- **Bootstrap 5**: CSS framework and components
+- **Font Awesome**: Icon library
+- **PDF.js**: Client-side PDF rendering
+- **Chart.js**: Data visualization for dashboard
 
 ## Development Tools
-- **Vite**: Build tool and development server
-- **TypeScript**: Type safety across the application
-- **React Query**: Server state management
-- **Wouter**: Lightweight client-side routing
+- **Flask Development Server**: Local development environment
+- **SQLAlchemy Migrations**: Database schema management
+- **Gunicorn**: Production WSGI server
+- **Python Virtual Environment**: Dependency isolation
 
-## File Processing
-- **Multer**: Middleware for handling multipart/form-data file uploads
-- **WebSocket**: For real-time communication (via Neon serverless)
-
-The application is designed to run in the Replit environment with specific configurations for development and production deployments.
+The application is designed as a traditional web application with server-side rendering and progressive enhancement through JavaScript, providing a professional PDF management solution without modern framework complexity.

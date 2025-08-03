@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block title %}Convert PDF - PDFTools Pro{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="text-center mb-5">
+                <h1 class="display-5 fw-bold mb-3">Convert PDF Files</h1>
+                <p class="lead text-muted">Transform your PDF documents to various formats</p>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-5">
+                    <form method="POST">
+                        {{ form.hidden_tag() }}
+                        
+                        <div class="mb-4">
+                            <label class="form-label h5 mb-3">Select PDF File</label>
+                            {{ form.file_id(class="form-select form-select-lg") }}
+                            {% if form.file_id.errors %}
+                                <div class="text-danger mt-2">
+                                    {% for error in form.file_id.errors %}{{ error }}{% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label h5 mb-3">Output Format</label>
+                            <div class="row g-3">
+                                {% for value, label in form.output_format.choices %}
+                                <div class="col-md-6">
+                                    <div class="format-option">
+                                        <input type="radio" class="form-check-input" name="output_format" 
+                                               value="{{ value }}" id="format_{{ value }}"
+                                               {% if value == form.output_format.data %}checked{% endif %}>
+                                        <label class="format-label w-100" for="format_{{ value }}">
+                                            <div class="d-flex align-items-center p-3 border rounded">
+                                                <div class="format-icon me-3">
+                                                    {% if value == 'docx' %}
+                                                        <i class="fas fa-file-word text-primary"></i>
+                                                    {% elif value == 'txt' %}
+                                                        <i class="fas fa-file-alt text-secondary"></i>
+                                                    {% elif value == 'html' %}
+                                                        <i class="fas fa-code text-warning"></i>
+                                                    {% elif value == 'jpg' %}
+                                                        <i class="fas fa-image text-success"></i>
+                                                    {% elif value == 'png' %}
+                                                        <i class="fas fa-image text-info"></i>
+                                                    {% endif %}
+                                                </div>
+                                                <div>
+                                                    <div class="fw-semibold">{{ label.split('(')[0].strip() }}</div>
+                                                    <small class="text-muted">{{ label.split('(')[1].replace(')', '') if '(' in label }}</small>
+                                                </div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                            {% if form.output_format.errors %}
+                                <div class="text-danger mt-2">
+                                    {% for error in form.output_format.errors %}{{ error }}{% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-exchange-alt me-2"></i>Start Conversion
+                            </button>
+                            <a href="{{ url_for('files') }}" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left me-2"></i>Back to Files
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Conversion Features -->
+            <div class="row g-4 mt-5">
+                <div class="col-md-4">
+                    <div class="text-center">
+                        <div class="feature-icon bg-primary text-white rounded-circle mb-3 mx-auto">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h5>Fast Processing</h5>
+                        <p class="text-muted">High-speed conversion with maintained quality</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="text-center">
+                        <div class="feature-icon bg-success text-white rounded-circle mb-3 mx-auto">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h5>Format Accuracy</h5>
+                        <p class="text-muted">Preserves formatting and layout structure</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="text-center">
+                        <div class="feature-icon bg-info text-white rounded-circle mb-3 mx-auto">
+                            <i class="fas fa-download"></i>
+                        </div>
+                        <h5>Instant Download</h5>
+                        <p class="text-muted">Get your converted files immediately</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.format-option {
+    position: relative;
+}
+
+.format-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+}
+
+.format-label {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.format-option input[type="radio"]:checked + .format-label .border {
+    border-color: var(--bs-primary) !important;
+    background-color: rgba(13, 110, 253, 0.1);
+}
+
+.format-option:hover .format-label .border {
+    border-color: var(--bs-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.format-icon {
+    font-size: 2rem;
+    width: 60px;
+    text-align: center;
+}
+
+.feature-icon {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+</style>
+{% endblock %}

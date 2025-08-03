@@ -1,0 +1,373 @@
+{% extends "base.html" %}
+
+{% block title %}PDFTools Pro - Advanced PDF Management & Editing{% endblock %}
+{% block description %}Professional PDF editing, conversion, compression, and management tools. Edit PDFs, convert formats, merge documents, and more with our advanced online platform.{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section bg-gradient-primary text-white py-5">
+    <div class="container">
+        <div class="row align-items-center min-vh-100">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">
+                    Advanced PDF Tools for <span class="text-warning">Every Need</span>
+                </h1>
+                <p class="lead mb-4">
+                    Convert, edit, merge, split, compress, and secure your PDF files with professional-grade tools. 
+                    Fast, secure, and intuitive PDF processing for individuals and businesses.
+                </p>
+                <div class="d-flex gap-3 mb-4">
+                    <a href="{{ url_for('register') }}" class="btn btn-light btn-lg px-4">
+                        <i class="fas fa-rocket me-2"></i>Start Free Trial
+                    </a>
+                    <button class="btn btn-outline-light btn-lg px-4" data-bs-toggle="modal" data-bs-target="#demoModal">
+                        <i class="fas fa-play me-2"></i>Watch Demo
+                    </button>
+                </div>
+                <div class="d-flex align-items-center gap-4">
+                    <div class="text-center">
+                        <div class="h5 mb-0">50MB</div>
+                        <small>Max File Size</small>
+                    </div>
+                    <div class="text-center">
+                        <div class="h5 mb-0">256-bit</div>
+                        <small>SSL Encryption</small>
+                    </div>
+                    <div class="text-center">
+                        <div class="h5 mb-0">99.9%</div>
+                        <small>Uptime</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <div class="hero-image-container">
+                    <i class="fas fa-file-pdf hero-icon"></i>
+                    <div class="floating-tools">
+                        <div class="tool-item" style="animation-delay: 0s;">
+                            <i class="fas fa-edit"></i>
+                        </div>
+                        <div class="tool-item" style="animation-delay: 0.5s;">
+                            <i class="fas fa-compress"></i>
+                        </div>
+                        <div class="tool-item" style="animation-delay: 1s;">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <div class="tool-item" style="animation-delay: 1.5s;">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold mb-3">Comprehensive PDF Solutions</h2>
+            <p class="lead text-muted">Everything you need to work with PDFs, all in one powerful platform</p>
+        </div>
+        
+        <div class="row g-4">
+            <!-- PDF Editing -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card feature-card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4 text-center">
+                        <div class="feature-icon bg-primary text-white mb-3">
+                            <i class="fas fa-edit"></i>
+                        </div>
+                        <h5 class="card-title">Advanced PDF Editing</h5>
+                        <p class="card-text text-muted">
+                            Edit text, add annotations, insert images, draw shapes, and modify PDF content with precision tools.
+                        </p>
+                        <ul class="list-unstyled text-start">
+                            <li><i class="fas fa-check text-success me-2"></i>Text editing and formatting</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Image insertion and manipulation</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Annotations and comments</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Digital signatures</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Format Conversion -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card feature-card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4 text-center">
+                        <div class="feature-icon bg-success text-white mb-3">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <h5 class="card-title">Universal Conversion</h5>
+                        <p class="card-text text-muted">
+                            Convert PDFs to and from multiple formats with high fidelity and formatting preservation.
+                        </p>
+                        <ul class="list-unstyled text-start">
+                            <li><i class="fas fa-check text-success me-2"></i>PDF to Word, Excel, PowerPoint</li>
+                            <li><i class="fas fa-check text-success me-2"></i>PDF to Images (PNG, JPG, TIFF)</li>
+                            <li><i class="fas fa-check text-success me-2"></i>HTML to PDF conversion</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Batch processing</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Compression -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card feature-card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4 text-center">
+                        <div class="feature-icon bg-warning text-white mb-3">
+                            <i class="fas fa-compress"></i>
+                        </div>
+                        <h5 class="card-title">Smart Compression</h5>
+                        <p class="card-text text-muted">
+                            Reduce file sizes significantly without compromising quality using advanced algorithms.
+                        </p>
+                        <ul class="list-unstyled text-start">
+                            <li><i class="fas fa-check text-success me-2"></i>Up to 90% size reduction</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Quality preservation</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Batch compression</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Custom compression levels</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Merge & Split -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card feature-card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4 text-center">
+                        <div class="feature-icon bg-info text-white mb-3">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <h5 class="card-title">Merge & Split</h5>
+                        <p class="card-text text-muted">
+                            Combine multiple PDFs or extract specific pages with precision and control.
+                        </p>
+                        <ul class="list-unstyled text-start">
+                            <li><i class="fas fa-check text-success me-2"></i>Merge multiple PDFs</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Split by page ranges</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Extract specific pages</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Bookmark-based splitting</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card feature-card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4 text-center">
+                        <div class="feature-icon bg-danger text-white mb-3">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h5 class="card-title">Advanced Security</h5>
+                        <p class="card-text text-muted">
+                            Protect your documents with password encryption and digital signatures.
+                        </p>
+                        <ul class="list-unstyled text-start">
+                            <li><i class="fas fa-check text-success me-2"></i>Password protection</li>
+                            <li><i class="fas fa-check text-success me-2"></i>256-bit encryption</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Digital signatures</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Permission controls</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cloud Storage -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card feature-card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4 text-center">
+                        <div class="feature-icon bg-purple text-white mb-3">
+                            <i class="fas fa-cloud"></i>
+                        </div>
+                        <h5 class="card-title">Cloud Integration</h5>
+                        <p class="card-text text-muted">
+                            Access your files anywhere with secure cloud storage and synchronization.
+                        </p>
+                        <ul class="list-unstyled text-start">
+                            <li><i class="fas fa-check text-success me-2"></i>Secure cloud storage</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Cross-device sync</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Version history</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Collaborative editing</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Pricing Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold mb-3">Simple, Transparent Pricing</h2>
+            <p class="lead text-muted">Choose the plan that fits your needs</p>
+        </div>
+        
+        <div class="row justify-content-center">
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card pricing-card border-0 shadow-sm">
+                    <div class="card-body p-4 text-center">
+                        <h5 class="card-title">Free</h5>
+                        <div class="price mb-3">
+                            <span class="h2">$0</span>
+                            <small class="text-muted">/month</small>
+                        </div>
+                        <ul class="list-unstyled mb-4">
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>5 files per month</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Basic editing tools</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Format conversion</li>
+                            <li class="mb-2"><i class="fas fa-times text-muted me-2"></i>Advanced features</li>
+                        </ul>
+                        <a href="{{ url_for('register') }}" class="btn btn-outline-primary w-100">Get Started</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card pricing-card border-primary shadow">
+                    <div class="card-header bg-primary text-white text-center">
+                        <span class="badge bg-warning text-dark">Most Popular</span>
+                    </div>
+                    <div class="card-body p-4 text-center">
+                        <h5 class="card-title">Premium</h5>
+                        <div class="price mb-3">
+                            <span class="h2">$19</span>
+                            <small class="text-muted">/month</small>
+                        </div>
+                        <ul class="list-unstyled mb-4">
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Unlimited files</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>All editing tools</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Batch processing</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Priority support</li>
+                        </ul>
+                        <a href="{{ url_for('register') }}" class="btn btn-primary w-100">Start Free Trial</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5 bg-primary text-white">
+    <div class="container text-center">
+        <h2 class="display-6 fw-bold mb-3">Ready to Transform Your PDF Workflow?</h2>
+        <p class="lead mb-4">Join thousands of professionals who trust PDFTools Pro for their document needs.</p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="{{ url_for('register') }}" class="btn btn-light btn-lg px-4">
+                <i class="fas fa-user-plus me-2"></i>Create Free Account
+            </a>
+            <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg px-4">
+                <i class="fas fa-sign-in-alt me-2"></i>Sign In
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Demo Modal -->
+<div class="modal fade" id="demoModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">PDFTools Pro Demo</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="ratio ratio-16x9">
+                    <div class="d-flex align-items-center justify-content-center bg-light">
+                        <div class="text-center">
+                            <i class="fas fa-play-circle display-1 text-primary mb-3"></i>
+                            <h4>Interactive Demo</h4>
+                            <p class="text-muted">Experience our powerful PDF editing tools in action</p>
+                            <button class="btn btn-primary">Launch Interactive Demo</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.hero-icon {
+    font-size: 12rem;
+    color: rgba(255, 255, 255, 0.1);
+    animation: float 3s ease-in-out infinite;
+}
+
+.floating-tools {
+    position: relative;
+}
+
+.tool-item {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    animation: orbit 4s linear infinite;
+}
+
+.tool-item:nth-child(1) { transform: rotate(0deg) translateX(150px) rotate(0deg); }
+.tool-item:nth-child(2) { transform: rotate(90deg) translateX(150px) rotate(-90deg); }
+.tool-item:nth-child(3) { transform: rotate(180deg) translateX(150px) rotate(-180deg); }
+.tool-item:nth-child(4) { transform: rotate(270deg) translateX(150px) rotate(-270deg); }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes orbit {
+    from { transform: rotate(0deg) translateX(150px) rotate(0deg); }
+    to { transform: rotate(360deg) translateX(150px) rotate(-360deg); }
+}
+
+.feature-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15) !important;
+}
+
+.feature-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin: 0 auto;
+}
+
+.pricing-card {
+    transition: transform 0.3s ease;
+}
+
+.pricing-card:hover {
+    transform: translateY(-5px);
+}
+
+.bg-purple {
+    background-color: #6f42c1 !important;
+}
+</style>
+{% endblock %}

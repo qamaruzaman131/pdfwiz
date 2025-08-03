@@ -1,0 +1,1005 @@
+{% extends "base.html" %}
+
+{% block title %}PDF Editor - PDFTools Pro{% endblock %}
+
+{% block content %}
+<div class="container-fluid h-100">
+    <div class="row h-100">
+        <!-- Sidebar Tools -->
+        <div class="col-lg-2 col-md-3 bg-light border-end p-0">
+            <div class="sidebar-tools h-100">
+                <div class="p-3 border-bottom">
+                    <h6 class="mb-0">Tools</h6>
+                </div>
+                
+                <div class="tools-container p-2">
+                    <div class="tool-group mb-3">
+                        <small class="text-muted fw-bold d-block mb-2">Selection</small>
+                        <button class="tool-btn active w-100 mb-1" data-tool="select" title="Select Tool">
+                            <i class="fas fa-mouse-pointer me-2"></i>Select
+                        </button>
+                        <button class="tool-btn w-100 mb-1" data-tool="pan" title="Pan Tool">
+                            <i class="fas fa-hand-paper me-2"></i>Pan
+                        </button>
+                    </div>
+                    
+                    <div class="tool-group mb-3">
+                        <small class="text-muted fw-bold d-block mb-2">Text</small>
+                        <button class="tool-btn w-100 mb-1" data-tool="text" title="Add Text">
+                            <i class="fas fa-font me-2"></i>Text
+                        </button>
+                        <button class="tool-btn w-100 mb-1" data-tool="highlight" title="Highlight">
+                            <i class="fas fa-highlighter me-2"></i>Highlight
+                        </button>
+                    </div>
+                    
+                    <div class="tool-group mb-3">
+                        <small class="text-muted fw-bold d-block mb-2">Annotations</small>
+                        <button class="tool-btn w-100 mb-1" data-tool="note" title="Add Note">
+                            <i class="fas fa-sticky-note me-2"></i>Note
+                        </button>
+                        <button class="tool-btn w-100 mb-1" data-tool="comment" title="Add Comment">
+                            <i class="fas fa-comment me-2"></i>Comment
+                        </button>
+                    </div>
+                    
+                    <div class="tool-group mb-3">
+                        <small class="text-muted fw-bold d-block mb-2">Drawing</small>
+                        <button class="tool-btn w-100 mb-1" data-tool="pen" title="Free Draw">
+                            <i class="fas fa-pen me-2"></i>Pen
+                        </button>
+                        <button class="tool-btn w-100 mb-1" data-tool="line" title="Draw Line">
+                            <i class="fas fa-minus me-2"></i>Line
+                        </button>
+                        <button class="tool-btn w-100 mb-1" data-tool="rectangle" title="Rectangle">
+                            <i class="fas fa-square me-2"></i>Rectangle
+                        </button>
+                        <button class="tool-btn w-100 mb-1" data-tool="circle" title="Circle">
+                            <i class="fas fa-circle me-2"></i>Circle
+                        </button>
+                    </div>
+                    
+                    <div class="tool-group mb-3">
+                        <small class="text-muted fw-bold d-block mb-2">Signature</small>
+                        <button class="tool-btn w-100 mb-1" data-tool="signature" title="Digital Signature">
+                            <i class="fas fa-signature me-2"></i>Signature
+                        </button>
+                        <button class="tool-btn w-100 mb-1" data-tool="stamp" title="Stamp">
+                            <i class="fas fa-stamp me-2"></i>Stamp
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Tool Properties -->
+                <div class="tool-properties p-3 border-top">
+                    <div id="textProperties" class="property-panel d-none">
+                        <h6 class="mb-2">Text Properties</h6>
+                        <div class="mb-2">
+                            <label class="form-label small">Font Size</label>
+                            <input type="range" class="form-range" min="8" max="72" value="14" id="fontSize">
+                            <span id="fontSizeValue">14px</span>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small">Color</label>
+                            <input type="color" class="form-control form-control-color" value="#000000" id="textColor">
+                        </div>
+                        <div class="mb-2">
+                            <div class="btn-group w-100" role="group">
+                                <input type="radio" class="btn-check" name="fontWeight" id="fontNormal" value="normal" checked>
+                                <label class="btn btn-outline-secondary btn-sm" for="fontNormal">
+                                    <i class="fas fa-font"></i>
+                                </label>
+                                
+                                <input type="radio" class="btn-check" name="fontWeight" id="fontBold" value="bold">
+                                <label class="btn btn-outline-secondary btn-sm" for="fontBold">
+                                    <i class="fas fa-bold"></i>
+                                </label>
+                                
+                                <input type="radio" class="btn-check" name="fontStyle" id="fontItalic" value="italic">
+                                <label class="btn btn-outline-secondary btn-sm" for="fontItalic">
+                                    <i class="fas fa-italic"></i>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="drawProperties" class="property-panel d-none">
+                        <h6 class="mb-2">Drawing Properties</h6>
+                        <div class="mb-2">
+                            <label class="form-label small">Stroke Width</label>
+                            <input type="range" class="form-range" min="1" max="10" value="2" id="strokeWidth">
+                            <span id="strokeWidthValue">2px</span>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small">Color</label>
+                            <input type="color" class="form-control form-control-color" value="#007bff" id="strokeColor">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Editor Area -->
+        <div class="col-lg-10 col-md-9 p-0">
+            <div class="editor-container h-100 d-flex flex-column">
+                <!-- Top Toolbar -->
+                <div class="editor-toolbar bg-white border-bottom p-2">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center gap-2">
+                            <!-- File Info -->
+                            {% if pdf_file %}
+                            <div class="file-info">
+                                <h6 class="mb-0">{{ pdf_file.original_name }}</h6>
+                                <small class="text-muted">{{ pdf_file.page_count }} pages • {{ "%.1f"|format(pdf_file.file_size / 1024 / 1024) }} MB</small>
+                            </div>
+                            {% else %}
+                            <div class="file-info">
+                                <h6 class="mb-0">No file selected</h6>
+                                <small class="text-muted">Choose a file to start editing</small>
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="d-flex align-items-center gap-2">
+                            <!-- Page Navigation -->
+                            <div class="page-controls d-flex align-items-center gap-2">
+                                <button class="btn btn-sm btn-outline-secondary" id="prevPage" title="Previous Page">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <div class="page-input-group">
+                                    <input type="number" class="form-control form-control-sm text-center" 
+                                           id="currentPage" value="1" min="1" style="width: 60px;">
+                                    <span class="text-muted">of <span id="totalPages">1</span></span>
+                                </div>
+                                <button class="btn btn-sm btn-outline-secondary" id="nextPage" title="Next Page">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                            
+                            <!-- Zoom Controls -->
+                            <div class="zoom-controls d-flex align-items-center gap-2">
+                                <button class="btn btn-sm btn-outline-secondary" id="zoomOut" title="Zoom Out">
+                                    <i class="fas fa-search-minus"></i>
+                                </button>
+                                <span id="zoomLevel" class="text-muted small">100%</span>
+                                <button class="btn btn-sm btn-outline-secondary" id="zoomIn" title="Zoom In">
+                                    <i class="fas fa-search-plus"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-secondary" id="fitWidth" title="Fit Width">
+                                    <i class="fas fa-arrows-alt-h"></i>
+                                </button>
+                            </div>
+                            
+                            <!-- Action Buttons -->
+                            <div class="action-buttons d-flex gap-2">
+                                <button class="btn btn-sm btn-outline-secondary" id="undoBtn" title="Undo">
+                                    <i class="fas fa-undo"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-secondary" id="redoBtn" title="Redo">
+                                    <i class="fas fa-redo"></i>
+                                </button>
+                                <button class="btn btn-sm btn-success" id="saveBtn" title="Save">
+                                    <i class="fas fa-save me-1"></i>Save
+                                </button>
+                                {% if pdf_file %}
+                                <a href="{{ url_for('download_file', file_id=pdf_file.id) }}" 
+                                   class="btn btn-sm btn-primary" title="Download">
+                                    <i class="fas fa-download me-1"></i>Download
+                                </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Canvas Area -->
+                <div class="canvas-container flex-grow-1 overflow-auto bg-pattern">
+                    {% if pdf_file %}
+                    <div class="pdf-viewer" id="pdfViewer">
+                        <canvas id="pdfCanvas" class="pdf-canvas"></canvas>
+                        <div id="annotationLayer" class="annotation-layer"></div>
+                    </div>
+                    {% else %}
+                    <div class="empty-editor d-flex align-items-center justify-content-center h-100">
+                        <div class="text-center">
+                            <i class="fas fa-file-pdf text-muted display-1 mb-4"></i>
+                            <h4 class="text-muted mb-3">No PDF Selected</h4>
+                            <p class="text-muted mb-4">Choose a PDF file to start editing</p>
+                            <div class="d-flex gap-2 justify-content-center">
+                                <a href="{{ url_for('upload') }}" class="btn btn-primary">
+                                    <i class="fas fa-upload me-2"></i>Upload PDF
+                                </a>
+                                <a href="{{ url_for('files') }}" class="btn btn-outline-primary">
+                                    <i class="fas fa-folder-open me-2"></i>Choose from Files
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Annotation Modal -->
+<div class="modal fade" id="annotationModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Edit Annotation</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="annotationForm">
+                    <div class="mb-3">
+                        <label class="form-label">Type</label>
+                        <select class="form-select" id="annotationType">
+                            <option value="text">Text</option>
+                            <option value="note">Note</option>
+                            <option value="comment">Comment</option>
+                            <option value="highlight">Highlight</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Content</label>
+                        <textarea class="form-control" id="annotationContent" rows="3"></textarea>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label class="form-label">Color</label>
+                            <input type="color" class="form-control form-control-color" id="annotationColor" value="#007bff">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Font Size</label>
+                            <input type="number" class="form-control" id="annotationFontSize" value="14" min="8" max="72">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="saveAnnotation">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Signature Modal -->
+<div class="modal fade" id="signatureModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Digital Signature</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="signature-tabs">
+                    <ul class="nav nav-tabs mb-3">
+                        <li class="nav-item">
+                            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#drawSignature">
+                                Draw
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#typeSignature">
+                                Type
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#uploadSignature">
+                                Upload
+                            </button>
+                        </li>
+                    </ul>
+                    
+                    <div class="tab-content">
+                        <div class="tab-pane fade show active" id="drawSignature">
+                            <canvas id="signatureCanvas" width="500" height="200" 
+                                    style="border: 1px solid #dee2e6; background: white;"></canvas>
+                            <div class="mt-2">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" id="clearSignature">
+                                    Clear
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-pane fade" id="typeSignature">
+                            <div class="mb-3">
+                                <label class="form-label">Your Name</label>
+                                <input type="text" class="form-control" id="typedSignature" placeholder="Enter your name">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Font Style</label>
+                                <select class="form-select" id="signatureFont">
+                                    <option value="cursive">Cursive</option>
+                                    <option value="script">Script</option>
+                                    <option value="elegant">Elegant</option>
+                                </select>
+                            </div>
+                            <div class="signature-preview p-3 border rounded bg-light">
+                                <span id="signaturePreview" style="font-family: cursive; font-size: 24px;">Your Signature</span>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-pane fade" id="uploadSignature">
+                            <div class="upload-area text-center p-4 border border-dashed rounded">
+                                <i class="fas fa-cloud-upload-alt fa-3x text-muted mb-3"></i>
+                                <p>Drop signature image here or click to browse</p>
+                                <input type="file" class="form-control d-none" id="signatureFile" accept="image/*">
+                                <button type="button" class="btn btn-outline-primary" onclick="document.getElementById('signatureFile').click()">
+                                    Choose File
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="addSignature">Add Signature</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.sidebar-tools {
+    background: #f8f9fa;
+    border-right: 1px solid #dee2e6;
+}
+
+.tool-btn {
+    border: 1px solid #dee2e6;
+    background: white;
+    color: #495057;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    text-align: left;
+    transition: all 0.2s ease;
+    font-size: 0.875rem;
+}
+
+.tool-btn:hover {
+    background: #e9ecef;
+    border-color: #007bff;
+    color: #007bff;
+}
+
+.tool-btn.active {
+    background: #007bff;
+    border-color: #007bff;
+    color: white;
+}
+
+.editor-toolbar {
+    background: white !important;
+    border-bottom: 1px solid #dee2e6 !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.canvas-container {
+    background: #f0f0f0;
+    background-image: 
+        radial-gradient(circle, #ddd 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.pdf-viewer {
+    display: flex;
+    justify-content: center;
+    padding: 2rem;
+    min-height: 100%;
+}
+
+.pdf-canvas {
+    background: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border-radius: 4px;
+    position: relative;
+    cursor: crosshair;
+}
+
+.annotation-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.annotation {
+    position: absolute;
+    border: 2px solid #007bff;
+    background: rgba(0, 123, 255, 0.1);
+    cursor: pointer;
+    pointer-events: all;
+    min-width: 20px;
+    min-height: 20px;
+}
+
+.annotation:hover {
+    border-color: #ffc107;
+    background: rgba(255, 193, 7, 0.2);
+}
+
+.annotation.selected {
+    border-color: #28a745;
+    background: rgba(40, 167, 69, 0.2);
+}
+
+.annotation-handles {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #007bff;
+    border: 1px solid white;
+    border-radius: 50%;
+}
+
+.annotation-handles.nw { top: -4px; left: -4px; cursor: nw-resize; }
+.annotation-handles.ne { top: -4px; right: -4px; cursor: ne-resize; }
+.annotation-handles.sw { bottom: -4px; left: -4px; cursor: sw-resize; }
+.annotation-handles.se { bottom: -4px; right: -4px; cursor: se-resize; }
+
+.property-panel {
+    background: white;
+    border-radius: 6px;
+    padding: 1rem;
+    border: 1px solid #dee2e6;
+}
+
+.page-input-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.empty-editor {
+    background: linear-gradient(45deg, #f8f9fa, #ffffff);
+}
+
+#signatureCanvas {
+    cursor: crosshair;
+    border-radius: 4px;
+}
+
+.signature-preview {
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width: 768px) {
+    .sidebar-tools {
+        position: fixed;
+        top: 60px;
+        left: -300px;
+        width: 300px;
+        height: calc(100vh - 60px);
+        z-index: 1000;
+        transition: left 0.3s ease;
+    }
+    
+    .sidebar-tools.show {
+        left: 0;
+    }
+    
+    .editor-toolbar {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+    
+    .page-controls,
+    .zoom-controls,
+    .action-buttons {
+        flex-wrap: wrap;
+    }
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Initialize PDF editor
+{% if pdf_file %}
+const PDF_FILE_ID = '{{ pdf_file.id }}';
+const PDF_FILE_PATH = '{{ pdf_file.file_path }}';
+{% else %}
+const PDF_FILE_ID = null;
+const PDF_FILE_PATH = null;
+{% endif %}
+
+let pdfDocument = null;
+let currentPage = 1;
+let totalPages = 1;
+let scale = 1.0;
+let currentTool = 'select';
+let annotations = [];
+let selectedAnnotation = null;
+let isDrawing = false;
+let drawingPath = [];
+
+document.addEventListener('DOMContentLoaded', function() {
+    initializeEditor();
+    initializeTools();
+    initializeEventListeners();
+    
+    if (PDF_FILE_ID) {
+        loadPDF();
+    }
+});
+
+function initializeEditor() {
+    // Set up PDF.js worker
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+}
+
+function initializeTools() {
+    const toolButtons = document.querySelectorAll('.tool-btn');
+    toolButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+            selectTool(this.getAttribute('data-tool'));
+        });
+    });
+}
+
+function initializeEventListeners() {
+    // Page navigation
+    document.getElementById('prevPage').addEventListener('click', () => previousPage());
+    document.getElementById('nextPage').addEventListener('click', () => nextPage());
+    document.getElementById('currentPage').addEventListener('change', goToPage);
+    
+    // Zoom controls
+    document.getElementById('zoomIn').addEventListener('click', () => zoomIn());
+    document.getElementById('zoomOut').addEventListener('click', () => zoomOut());
+    document.getElementById('fitWidth').addEventListener('click', () => fitWidth());
+    
+    // Action buttons
+    document.getElementById('saveBtn').addEventListener('click', saveDocument);
+    document.getElementById('undoBtn').addEventListener('click', undo);
+    document.getElementById('redoBtn').addEventListener('click', redo);
+    
+    // Canvas events
+    const canvas = document.getElementById('pdfCanvas');
+    if (canvas) {
+        canvas.addEventListener('mousedown', handleCanvasMouseDown);
+        canvas.addEventListener('mousemove', handleCanvasMouseMove);
+        canvas.addEventListener('mouseup', handleCanvasMouseUp);
+        canvas.addEventListener('click', handleCanvasClick);
+    }
+    
+    // Property panels
+    const fontSize = document.getElementById('fontSize');
+    const fontSizeValue = document.getElementById('fontSizeValue');
+    if (fontSize && fontSizeValue) {
+        fontSize.addEventListener('input', function() {
+            fontSizeValue.textContent = this.value + 'px';
+        });
+    }
+    
+    const strokeWidth = document.getElementById('strokeWidth');
+    const strokeWidthValue = document.getElementById('strokeWidthValue');
+    if (strokeWidth && strokeWidthValue) {
+        strokeWidth.addEventListener('input', function() {
+            strokeWidthValue.textContent = this.value + 'px';
+        });
+    }
+}
+
+function selectTool(tool) {
+    currentTool = tool;
+    
+    // Update active tool button
+    document.querySelectorAll('.tool-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    document.querySelector(`[data-tool="${tool}"]`).classList.add('active');
+    
+    // Show/hide property panels
+    document.querySelectorAll('.property-panel').forEach(panel => {
+        panel.classList.add('d-none');
+    });
+    
+    if (['text', 'highlight', 'note', 'comment'].includes(tool)) {
+        document.getElementById('textProperties').classList.remove('d-none');
+    } else if (['pen', 'line', 'rectangle', 'circle'].includes(tool)) {
+        document.getElementById('drawProperties').classList.remove('d-none');
+    }
+    
+    // Update cursor
+    const canvas = document.getElementById('pdfCanvas');
+    if (canvas) {
+        canvas.style.cursor = getCursorForTool(tool);
+    }
+}
+
+function getCursorForTool(tool) {
+    switch (tool) {
+        case 'select': return 'default';
+        case 'pan': return 'grab';
+        case 'text': return 'text';
+        case 'pen': return 'crosshair';
+        case 'line':
+        case 'rectangle':
+        case 'circle': return 'crosshair';
+        default: return 'default';
+    }
+}
+
+async function loadPDF() {
+    if (!PDF_FILE_ID) return;
+    
+    try {
+        showProgress('Loading PDF...', 0);
+        
+        const response = await fetch(`/api/files/${PDF_FILE_ID}/content`);
+        const arrayBuffer = await response.arrayBuffer();
+        
+        pdfDocument = await pdfjsLib.getDocument({data: arrayBuffer}).promise;
+        totalPages = pdfDocument.numPages;
+        
+        document.getElementById('totalPages').textContent = totalPages;
+        
+        await renderPage(currentPage);
+        loadAnnotations();
+        
+        hideProgress();
+    } catch (error) {
+        console.error('Error loading PDF:', error);
+        showToast('Failed to load PDF', 'error');
+        hideProgress();
+    }
+}
+
+async function renderPage(pageNum) {
+    if (!pdfDocument) return;
+    
+    try {
+        const page = await pdfDocument.getPage(pageNum);
+        const canvas = document.getElementById('pdfCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        const viewport = page.getViewport({scale: scale});
+        canvas.height = viewport.height;
+        canvas.width = viewport.width;
+        
+        const renderContext = {
+            canvasContext: ctx,
+            viewport: viewport
+        };
+        
+        await page.render(renderContext).promise;
+        renderAnnotations();
+        
+        // Update page input
+        document.getElementById('currentPage').value = pageNum;
+        
+        // Update navigation buttons
+        document.getElementById('prevPage').disabled = pageNum <= 1;
+        document.getElementById('nextPage').disabled = pageNum >= totalPages;
+        
+    } catch (error) {
+        console.error('Error rendering page:', error);
+    }
+}
+
+function renderAnnotations() {
+    const annotationLayer = document.getElementById('annotationLayer');
+    if (!annotationLayer) return;
+    
+    // Clear existing annotations
+    annotationLayer.innerHTML = '';
+    
+    // Render annotations for current page
+    const pageAnnotations = annotations.filter(ann => ann.page_number === currentPage);
+    
+    pageAnnotations.forEach(annotation => {
+        const element = createAnnotationElement(annotation);
+        annotationLayer.appendChild(element);
+    });
+}
+
+function createAnnotationElement(annotation) {
+    const div = document.createElement('div');
+    div.className = 'annotation';
+    div.dataset.id = annotation.id;
+    
+    const pos = JSON.parse(annotation.position);
+    div.style.left = pos.x + 'px';
+    div.style.top = pos.y + 'px';
+    div.style.width = pos.width + 'px';
+    div.style.height = pos.height + 'px';
+    
+    if (annotation.content) {
+        div.title = annotation.content;
+        if (annotation.annotation_type === 'text') {
+            div.textContent = annotation.content;
+            div.style.fontSize = (JSON.parse(annotation.style).fontSize || 14) + 'px';
+            div.style.color = JSON.parse(annotation.style).color || '#000000';
+        }
+    }
+    
+    div.addEventListener('click', () => selectAnnotation(annotation));
+    div.addEventListener('dblclick', () => editAnnotation(annotation));
+    
+    return div;
+}
+
+function handleCanvasMouseDown(e) {
+    if (currentTool === 'select') return;
+    
+    const rect = e.target.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    
+    isDrawing = true;
+    drawingPath = [{x, y}];
+    
+    if (currentTool === 'text') {
+        createTextAnnotation(x, y);
+    }
+}
+
+function handleCanvasMouseMove(e) {
+    if (!isDrawing) return;
+    
+    const rect = e.target.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    
+    drawingPath.push({x, y});
+}
+
+function handleCanvasMouseUp(e) {
+    if (!isDrawing) return;
+    
+    isDrawing = false;
+    
+    if (drawingPath.length > 1) {
+        createDrawingAnnotation();
+    }
+    
+    drawingPath = [];
+}
+
+function handleCanvasClick(e) {
+    if (currentTool !== 'note' && currentTool !== 'comment') return;
+    
+    const rect = e.target.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    
+    createAnnotation(x, y, 100, 30, currentTool, '');
+}
+
+function createTextAnnotation(x, y) {
+    const text = prompt('Enter text:');
+    if (text) {
+        createAnnotation(x, y, text.length * 8, 20, 'text', text);
+    }
+}
+
+function createDrawingAnnotation() {
+    // Calculate bounding box
+    const minX = Math.min(...drawingPath.map(p => p.x));
+    const maxX = Math.max(...drawingPath.map(p => p.x));
+    const minY = Math.min(...drawingPath.map(p => p.y));
+    const maxY = Math.max(...drawingPath.map(p => p.y));
+    
+    const width = maxX - minX;
+    const height = maxY - minY;
+    
+    createAnnotation(minX, minY, width, height, currentTool, JSON.stringify(drawingPath));
+}
+
+async function createAnnotation(x, y, width, height, type, content) {
+    const annotation = {
+        file_id: PDF_FILE_ID,
+        page_number: currentPage,
+        annotation_type: type,
+        content: content,
+        position: JSON.stringify({x, y, width, height}),
+        style: JSON.stringify({
+            color: document.getElementById('textColor')?.value || '#000000',
+            fontSize: document.getElementById('fontSize')?.value || 14
+        })
+    };
+    
+    try {
+        const response = await fetch('/api/annotations', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': getCSRFToken()
+            },
+            body: JSON.stringify(annotation)
+        });
+        
+        const data = await response.json();
+        if (data.success) {
+            annotations.push(data.annotation);
+            renderAnnotations();
+            showToast('Annotation added', 'success');
+        } else {
+            showToast('Failed to add annotation', 'error');
+        }
+    } catch (error) {
+        console.error('Error creating annotation:', error);
+        showToast('Failed to add annotation', 'error');
+    }
+}
+
+async function loadAnnotations() {
+    if (!PDF_FILE_ID) return;
+    
+    try {
+        const response = await fetch(`/api/files/${PDF_FILE_ID}/annotations`);
+        const data = await response.json();
+        
+        if (data.success) {
+            annotations = data.annotations;
+            renderAnnotations();
+        }
+    } catch (error) {
+        console.error('Error loading annotations:', error);
+    }
+}
+
+function selectAnnotation(annotation) {
+    selectedAnnotation = annotation;
+    
+    // Update visual selection
+    document.querySelectorAll('.annotation').forEach(el => {
+        el.classList.remove('selected');
+    });
+    
+    const element = document.querySelector(`[data-id="${annotation.id}"]`);
+    if (element) {
+        element.classList.add('selected');
+    }
+}
+
+function editAnnotation(annotation) {
+    selectedAnnotation = annotation;
+    
+    // Populate modal
+    document.getElementById('annotationType').value = annotation.annotation_type;
+    document.getElementById('annotationContent').value = annotation.content || '';
+    
+    const style = JSON.parse(annotation.style);
+    document.getElementById('annotationColor').value = style.color || '#007bff';
+    document.getElementById('annotationFontSize').value = style.fontSize || 14;
+    
+    // Show modal
+    const modal = new bootstrap.Modal(document.getElementById('annotationModal'));
+    modal.show();
+}
+
+// Page navigation functions
+function previousPage() {
+    if (currentPage > 1) {
+        currentPage--;
+        renderPage(currentPage);
+    }
+}
+
+function nextPage() {
+    if (currentPage < totalPages) {
+        currentPage++;
+        renderPage(currentPage);
+    }
+}
+
+function goToPage() {
+    const pageInput = document.getElementById('currentPage');
+    const page = parseInt(pageInput.value);
+    
+    if (page >= 1 && page <= totalPages) {
+        currentPage = page;
+        renderPage(currentPage);
+    } else {
+        pageInput.value = currentPage;
+    }
+}
+
+// Zoom functions
+function zoomIn() {
+    scale = Math.min(scale * 1.2, 3.0);
+    renderPage(currentPage);
+    updateZoomDisplay();
+}
+
+function zoomOut() {
+    scale = Math.max(scale / 1.2, 0.5);
+    renderPage(currentPage);
+    updateZoomDisplay();
+}
+
+function fitWidth() {
+    const canvas = document.getElementById('pdfCanvas');
+    const container = document.querySelector('.canvas-container');
+    
+    if (canvas && container) {
+        const containerWidth = container.clientWidth - 100; // padding
+        const canvasWidth = canvas.width / scale;
+        scale = containerWidth / canvasWidth;
+        renderPage(currentPage);
+        updateZoomDisplay();
+    }
+}
+
+function updateZoomDisplay() {
+    document.getElementById('zoomLevel').textContent = Math.round(scale * 100) + '%';
+}
+
+// Action functions
+async function saveDocument() {
+    if (!PDF_FILE_ID) return;
+    
+    try {
+        showProgress('Saving document...', 0);
+        
+        const response = await fetch('/api/save', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': getCSRFToken()
+            },
+            body: JSON.stringify({
+                file_id: PDF_FILE_ID,
+                annotations: annotations
+            })
+        });
+        
+        const data = await response.json();
+        hideProgress();
+        
+        if (data.success) {
+            showToast('Document saved successfully', 'success');
+        } else {
+            showToast('Failed to save document', 'error');
+        }
+    } catch (error) {
+        hideProgress();
+        console.error('Error saving document:', error);
+        showToast('Failed to save document', 'error');
+    }
+}
+
+function undo() {
+    // Implement undo functionality
+    showToast('Undo functionality coming soon', 'info');
+}
+
+function redo() {
+    // Implement redo functionality
+    showToast('Redo functionality coming soon', 'info');
+}
+
+// Utility functions
+function getCSRFToken() {
+    const token = document.querySelector('meta[name="csrf-token"]');
+    return token ? token.getAttribute('content') : '';
+}
+
+function showProgress(message, percent) {
+    // Implementation for progress indicator
+    console.log(`Progress: ${message} - ${percent}%`);
+}
+
+function hideProgress() {
+    // Implementation for hiding progress indicator
+    console.log('Progress hidden');
+}
+
+function showToast(message, type) {
+    // Implementation for toast notifications
+    console.log(`Toast: ${type} - ${message}`);
+}
+</script>
+{% endblock %}
